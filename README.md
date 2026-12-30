@@ -6,6 +6,8 @@
 
 Turn an Instagram Reel, TikTok or YouTube link into a transcript in [n8n](https://n8n.io/). The [ReelScribe](https://reelscribe.app) node can wait for the result or send it to a webhook.
 
+Maintained by [SIÁN Agency](https://sian-agency.online/).
+
 [Create an API key](https://reelscribe.app/api) · [Try the Google Sheets workflow](#quick-start-example)
 
 ## What Can You Do With This Node?
