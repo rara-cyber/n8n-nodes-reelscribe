@@ -1,10 +1,4 @@
-import type {
-	IAuthenticateGeneric,
-	ICredentialTestRequest,
-	ICredentialType,
-	INodeProperties,
-	Icon,
-} from 'n8n-workflow';
+import type { IAuthenticateGeneric, ICredentialType, INodeProperties, Icon } from 'n8n-workflow';
 
 export class ReelScribeApi implements ICredentialType {
 	name = 'reelScribeApi';
@@ -27,7 +21,7 @@ export class ReelScribeApi implements ICredentialType {
 			displayName: 'Base URL',
 			name: 'baseUrl',
 			type: 'string',
-			default: 'https://www.reelscribe.app',
+			default: 'https://reelscribe.app',
 			required: true,
 			description: 'ReelScribe API base URL. Only change this for self-hosted instances.',
 		},
@@ -39,14 +33,6 @@ export class ReelScribeApi implements ICredentialType {
 			headers: {
 				Authorization: '=Bearer {{$credentials.apiKey}}',
 			},
-		},
-	};
-
-	test: ICredentialTestRequest = {
-		request: {
-			baseURL: '={{$credentials.baseUrl}}',
-			url: '/v1/credits',
-			method: 'GET',
 		},
 	};
 }

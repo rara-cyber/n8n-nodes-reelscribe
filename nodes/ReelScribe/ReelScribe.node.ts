@@ -12,6 +12,11 @@ import { NodeApiError, sleep } from 'n8n-workflow';
 
 const TERMINAL_STATUSES = ['completed', 'failed', 'cancelled'] as const;
 
+// Older credentials use www, which redirects and can strip the Authorization header.
+function apiBaseUrl(url: string): string {
+	return url.replace(/^https:\/\/(?:www\.)?(reelscribe\.app)\/?$/i, 'https://$1');
+}
+
 /**
  * Normalize an Instagram URL by stripping the username prefix.
  * e.g. instagram.com/username/reel/CODE → instagram.com/reel/CODE
@@ -173,6 +178,7 @@ export class ReelScribe implements INodeType {
 				displayName: 'reelscribe.app API',
 				name: 'reelScribeApi',
 				required: true,
+				testedBy: 'reelScribeApiTest',
 			},
 		],
 		properties: [
@@ -386,11 +392,73 @@ export class ReelScribe implements INodeType {
 		],
 	};
 
+	methods: INodeType['methods'] = {
+		credentialTest: {
+			async reelScribeApiTest({ data }) {
+				const { apiKey, baseUrl } = data ?? {};
+				if (
+					typeof apiKey !== 'string' ||
+					!apiKey.trim() ||
+					typeof baseUrl !== 'string' ||
+					!baseUrl.trim()
+				) {
+					return { status: 'Error', message: 'Enter your ReelScribe API key and base URL.' };
+				}
+
+				try {
+					const url = new URL(apiBaseUrl(baseUrl));
+					if (url.username || url.password || url.search || url.hash) {
+						return {
+							status: 'Error',
+							message: 'Enter a base URL without credentials, query or fragment.',
+						};
+					}
+					const localHttp =
+						url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+					if (url.protocol !== 'https:' && !localHttp) {
+						return { status: 'Error', message: 'Use HTTPS to test a remote ReelScribe API key.' };
+					}
+					url.pathname = `${url.pathname.replace(/\/+$/, '')}/v1/auth`;
+
+					const { request } = this.helpers;
+					const { statusCode, body } = await request({
+						method: 'GET',
+						uri: url.href,
+						headers: { Authorization: `Bearer ${apiKey}` },
+						json: true,
+						followRedirect: false,
+						resolveWithFullResponse: true,
+						simple: false,
+						timeout: 10000,
+					});
+					if (statusCode === 200 && body?.authenticated === true) {
+						return { status: 'OK', message: 'ReelScribe accepted the API key.' };
+					}
+					if (statusCode === 401) {
+						return { status: 'Error', message: 'ReelScribe rejected the API key.' };
+					}
+					if (statusCode === 429) {
+						return { status: 'Error', message: 'Too many requests. Try again later.' };
+					}
+					if (statusCode >= 500 && statusCode < 600) {
+						return { status: 'Error', message: 'ReelScribe is unavailable. Try again later.' };
+					}
+					return {
+						status: 'Error',
+						message: 'Unexpected ReelScribe response. Check the base URL.',
+					};
+				} catch {
+					return { status: 'Error', message: 'Could not reach ReelScribe. Check the base URL.' };
+				}
+			},
+		},
+	};
+
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
 		const items = this.getInputData();
 		const results: INodeExecutionData[] = [];
 		const credentials = await this.getCredentials('reelScribeApi');
-		const baseUrl = credentials.baseUrl as string;
+		const baseUrl = apiBaseUrl(credentials.baseUrl as string);
 
 		for (let i = 0; i < items.length; i++) {
 			try {

@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-reelscribe",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "n8n community node for reelscribe.app — transcribe Instagram Reels, TikTok videos, and YouTube content",
   "keywords": [
     "n8n-community-node-package",
@@ -51,6 +51,7 @@
   },
   "files": [
     "dist",
+    "!dist/tsconfig.tsbuildinfo",
     "LICENSE"
   ],
   "n8n": {

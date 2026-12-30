@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2] - 2026-12-30
+
+### Changed
+- Verify credentials with `GET /v1/auth` even at zero credits. The check accepts only an explicit authentication result and keeps account details out of n8n messages.
+- Send requests from new and previously saved credentials directly to https://reelscribe.app to avoid a redirect. Custom servers keep their configured URL.
+- Keep the TypeScript build cache out of the npm package.
+
 ## [0.3.0] - 2026-04-13
 
 ### Added

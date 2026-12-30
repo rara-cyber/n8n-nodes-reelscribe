@@ -61,6 +61,10 @@ npm install n8n-nodes-reelscribe
 2. In n8n, select **Credentials → New Credential** and search for **reelscribe.app API**.
 3. Paste the key into the **API Key** field and save the credential. Select it on the ReelScribe node.
 
+When you save or test a credential, n8n sends one `GET /v1/auth` request. It works with zero credits and never starts a transcription or spends credits. ReelScribe may update the key’s last-used time. Use **Get Credits** to check your balance.
+
+If you use a custom base URL, it must serve `GET /v1/auth` directly over HTTPS. Localhost also supports HTTP.
+
 ## Quick Start Example
 
 **Transcribe a video and save to Google Sheets:**
@@ -87,6 +91,7 @@ Read a list of video URLs, transcribe each one, and write the transcription text
 
 This node wraps the [ReelScribe API v1](https://reelscribe.app/api):
 
+- `GET /v1/auth` — Verify an API key without spending credits
 - `POST /v1/transcribe` — Submit transcription
 - `GET /v1/transcriptions` — List/search transcriptions
 - `GET /v1/credits` — Credit balance
