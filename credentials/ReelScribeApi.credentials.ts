@@ -9,7 +9,7 @@ import type {
 export class ReelScribeApi implements ICredentialType {
 	name = 'reelScribeApi';
 	displayName = 'reelscribe.app API';
-	documentationUrl = 'https://reelscribe.app/docs/api';
+	documentationUrl = 'https://reelscribe.app/api';
 	icon: Icon = 'file:../nodes/ReelScribe/reelscribe.svg';
 
 	properties: INodeProperties[] = [
@@ -21,7 +21,7 @@ export class ReelScribeApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Your ReelScribe API key (starts with rs_). Generate one from your ReelScribe dashboard under Settings > API Keys.',
+				'Your ReelScribe API key (starts with rs_). Create one on the ReelScribe API page at https://reelscribe.app/api.',
 		},
 		{
 			displayName: 'Base URL',

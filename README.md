@@ -4,9 +4,9 @@
 [![npm downloads](https://img.shields.io/npm/dm/n8n-nodes-reelscribe.svg)](https://www.npmjs.com/package/n8n-nodes-reelscribe)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-An [n8n](https://n8n.io/) community node that lets you **automatically transcribe Instagram Reels, TikTok videos, and YouTube content** using [ReelScribe](https://reelscribe.app).
+Turn an Instagram Reel, TikTok or YouTube link into a transcript in [n8n](https://n8n.io/). The [ReelScribe](https://reelscribe.app) node can wait for the result or send it to a webhook.
 
-Build powerful automation workflows — transcribe videos, generate captions, repurpose content, and more — all without writing any code.
+[Create an API key](https://reelscribe.app/api) · [Try the Google Sheets workflow](#quick-start-example)
 
 ## What Can You Do With This Node?
 
@@ -25,7 +25,7 @@ Here are some real workflows you can build:
 | **Content repurposing** | Transcribe your videos, then send the text to ChatGPT to create blog posts, tweets, or newsletters |
 | **Auto-captions pipeline** | Transcribe every new video you post and save captions to Google Docs or Notion |
 | **Competitor analysis** | Batch transcribe competitor TikToks/Reels, then analyze messaging patterns with AI |
-| **Accessibility compliance** | Automatically generate transcripts for WCAG compliance |
+| **Accessibility** | Generate a draft transcript for review before publishing |
 | **Knowledge base** | Transcribe YouTube tutorials and index them in your team wiki |
 | **Social listening** | Transcribe trending videos in your niche and extract key topics |
 
@@ -53,13 +53,11 @@ Here are some real workflows you can build:
 npm install n8n-nodes-reelscribe
 ```
 
-## Setup (3 Steps)
+## Setup
 
-1. In n8n, go to **Credentials > New Credential**
-2. Search for **ReelScribe API**
-3. Enter your API key (starts with `rs_`) — generate one from your [ReelScribe dashboard](https://www.reelscribe.app/settings)
-
-That's it! You're ready to start transcribing.
+1. Create a key on the [ReelScribe API page](https://reelscribe.app/api).
+2. In n8n, select **Credentials → New Credential** and search for **reelscribe.app API**.
+3. Paste the key into the **API Key** field and save the credential. Select it on the ReelScribe node.
 
 ## Quick Start Example
 
@@ -85,7 +83,7 @@ Read a list of video URLs, transcribe each one, and write the transcription text
 
 ## API Reference
 
-This node wraps the [ReelScribe API v1](https://reelscribe.app/docs/api):
+This node wraps the [ReelScribe API v1](https://reelscribe.app/api):
 
 - `POST /v1/transcribe` — Submit transcription
 - `GET /v1/transcriptions` — List/search transcriptions
@@ -94,7 +92,7 @@ This node wraps the [ReelScribe API v1](https://reelscribe.app/docs/api):
 ## Links
 
 - [ReelScribe Website](https://reelscribe.app)
-- [API Documentation](https://reelscribe.app/docs/api)
+- [API Documentation](https://reelscribe.app/api)
 - [Report a Bug](https://github.com/rara-cyber/n8n-nodes-reelscribe/issues)
 - [npm Package](https://www.npmjs.com/package/n8n-nodes-reelscribe)
 
